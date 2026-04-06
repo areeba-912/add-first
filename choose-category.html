@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Your Ad - Professional Full Version</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --olx-teal: #090b95;
+            --olx-light-bg: #f2f4f5;
+            --border-color: #d8dfe0;
+            --white: #ffffff;
+            --active-blue: #e2ebff;
+        }
+        :root {
+            --primary: #05064d;
+            --accent: #ffc300;
+            --gradient: linear-gradient(135deg, #00d1c1 0%, #3a77ff 100%);
+            --bg-light: #f4f7f6;
+        }
+
+:root {
+            --royal-blue: #090b95;
+            --accent-gold: #ffc300;
+            --dark-deep: #05064d;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--white); color: var(--olx-teal); }
+
+        /* Header */
+        .header {
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 1000;
+        }
+        .back-btn { font-size: 22px; color: var(--olx-teal); margin-right: 20px; cursor: pointer; }
+        .logo { font-size: 24px; font-weight: 900; letter-spacing: -1px; }
+
+        /* Main Container */
+        .main-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .main-container h1 { font-size: 24px; font-weight: 700; margin-bottom: 25px; text-align: center; }
+        .sub-heading { font-size: 16px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; }
+
+        /* View 1: Grid (Initial) */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+        }
+        .category-card {
+            background: var(--olx-light-bg);
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 25px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            border-radius: 50%;
+        }
+        .category-card:hover {
+            background: var(--white);
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .cat-img { width: 55px; height: 55px; object-fit: contain; margin-bottom: 12px; }
+        .cat-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
+
+        /* View 2: Selection (Hidden) */
+        #selection-view { display: none; border: 1px solid var(--border-color); border-radius: 4px; height: 500px; }
+        .selector-wrapper { display: flex; height: 100%; }
+        .column { flex: 1; overflow-y: auto; border-right: 1px solid var(--border-color); background: #fff; }
+        .column:last-child { border-right: none; }
+        
+        .list-item {
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-size: 14px;
+            border-bottom: 1px solid #f8f9f9;
+        }
+        .list-item:hover { background: #f7f8f9; }
+        .list-item.selected { background: var(--accent); font-weight: 700; }
+        .empty-msg { display: flex; align-items: center; justify-content: center; height: 100%; color: #999; font-size: 13px; }
+
+        /* Responsive */
+        @media (max-width: 992px) { .category-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) {
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .selector-wrapper { flex-direction: column; height: auto; }
+            .column { height: 200px; border-right: none; border-bottom: 1px solid var(--border-color); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html"><div class="back-btn"><i class="fas fa-arrow-left"></i></div></a>
+        <div class="logo">olx</div>
+    </header>
+
+    <div class="main-container">
+        <h1 id="page-main-title">Post Your Ad</h1>
+        <p class="sub-heading" id="view-label">Choose a Category</p>
+
+        <div class="category-grid" id="grid-view">
+            <div class="category-card" onclick="openSelector('Mobiles')">
+                <img src="assets/imgi_13_mobiles.73f961c6ad58605c032eb7c2cf12aeaa.png" class="cat-img">
+                <span class="cat-name">Mobiles</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Vehicles')">
+                <img src="assets/imgi_14_vehicles.354a5ebfb7f21e87991a277dd4b40f4b.png" class="cat-img">
+                <span class="cat-name">Vehicles</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Property for Sale')">
+                <img src="assets/imgi_15_property-for-sale.69b01e8dafc182fa3bd469d0ed4fc801.png" class="cat-img">
+                <span class="cat-name">Property for Sale</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Property for Rent')">
+                <img src="assets/imgi_16_property-for-rent.49f99cc528b9b88da4f33fbe1f0b3346.png" class="cat-img">
+                <span class="cat-name">Property for Rent</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Electronics')">
+                <img src="assets/imgi_17_electronics-home-appliances.0a30101e6fd7d9ccc8cd6b85b9b44cee.png" class="cat-img">
+                <span class="cat-name">Electronics & Appliances</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Bikes')">
+                <img src="assets/imgi_7_bikes.0a5064ae987f3bd72801b7bc2c3b6e02.png" class="cat-img">
+                <span class="cat-name">Bikes</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Business')">
+                <img src="assets/imgi_19_business-industrial-agriculture.2ec28979a1bde0183c777a0ce51b37c6.png" class="cat-img">
+                <span class="cat-name">Business & Agriculture</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Services')">
+                <img src="assets/imgi_20_services.23d8eb1535f319324813848887961a59.png" class="cat-img">
+                <span class="cat-name">Services</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Jobs')">
+                <img src="assets/imgi_21_jobs.dc882b8ff65e94850cc12f5abd605420.png" class="cat-img">
+                <span class="cat-name">Jobs</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Animals')">
+                <img src="assets/imgi_22_animals.476fa9caaf88a12dfbcd6db4c8c6f17a.png" class="cat-img">
+                <span class="cat-name">Animals</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Furniture')">
+                <img src="assets/imgi_23_furniture-home-decor.47a1998de5f4a8a9e84702dcb40bb313.png" class="cat-img">
+                <span class="cat-name">Furniture & Decor</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Fashion')">
+                <img src="assets/imgi_24_fashion-beauty.6ef7c1f060c92b55a6b28bfcfb16a1d2.png" class="cat-img">
+                <span class="cat-name">Fashion & Beauty</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Books')">
+                <img src="assets/imgi_25_books-sports-hobbies.9406daf905b451fa283048652f414054.png" class="cat-img">
+                <span class="cat-name">Books & Sports</span>
+            </div>
+            <div class="category-card" onclick="openSelector('Kids')">
+                <img src="assets/imgi_26_kids.5de42a58bc91f81fa22ccc401d7ac285.png" class="cat-img">
+                <span class="cat-name">Kids</span>
+            </div>
+        </div>
+
+        <div id="selection-view">
+            <div class="selector-wrapper">
+                <div class="column" id="col1"></div>
+                <div class="column" id="col2"><div class="empty-msg">Select a sub-category</div></div>
+                <div class="column" id="col3"><div class="empty-msg">Select detail</div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fullData = {
+            'Mobiles': { 'Mobile Phones': ['Iphone', 'Samsung', 'Vivo'], 'Accessories': ['Charger', 'Covers'], 'Tablets': ['iPad', 'Tab A'] },
+            'Vehicles': { 'Cars': ['Toyota', 'Suzuki'], 'Car Care': ['Polishes', 'Waxes'], 'Spare Parts': ['Engines', 'Tyres'] },
+            'Bikes': { 'Motorcycles': ['Honda 70', 'Yamaha'], 'Bikes Accessories': ['Helmets', 'Gloves'] },
+            'Property for Sale': { 'Houses': ['5 Marla', '10 Marla'], 'Plots': ['Residential', 'Commercial'] },
+            'Property for Rent': { 'Houses': ['Portion', 'Flat'], 'Rooms': ['Single', 'Double'] },
+            'Electronics': { 'Laptops': ['Dell', 'HP'], 'TV': ['LED', 'LCD'], 'Fridges': ['Dawlance', 'Haier'] },
+            'Furniture': { 'Sofas': ['3 Seater', 'Full Set'], 'Beds': ['King Size', 'Single'] },
+            'Jobs': { 'Online': ['Data Entry', 'Developer'], 'Sales': ['Field Sales', 'Manager'] },
+            'Animals': { 'Cats': ['Persian', 'Local'], 'Dogs': ['German Shepherd', 'Pug'] },
+            'Kids': { 'Toys': ['Cars', 'Dolls'], 'Prams': ['New', 'Used'] },
+            'Services': { 'Education': ['Tutor', 'Academy'], 'Home': ['Cleaner', 'Plumber'] },
+            'Fashion': { 'Men': ['Shirts', 'Jeans'], 'Women': ['Kurtas', 'Jewelry'] },
+            'Books': { 'Education': ['CSS', 'Medical'], 'Hobbies': ['Gym', 'Travel'] },
+            'Business': { 'Agriculture': ['Tractors', 'Seeds'], 'Industry': ['Machines', 'Tools'] }
+        };
+
+        function openSelector(key) {
+            document.getElementById('grid-view').style.display = 'none';
+            document.getElementById('selection-view').style.display = 'block';
+            document.getElementById('view-label').innerText = "Select Details";
+
+            const col1 = document.getElementById('col1');
+            col1.innerHTML = '';
+            
+            for (let k in fullData) {
+                const div = document.createElement('div');
+                div.className = 'list-item ' + (k === key ? 'selected' : '');
+                div.innerHTML = `<span>${k}</span> <i class="fas fa-chevron-right"></i>`;
+                div.onclick = () => loadCol2(div, k);
+                col1.appendChild(div);
+                if(k === key) loadCol2(div, k);
+            }
+        }
+
+        function loadCol2(el, key) {
+            highlight('col1', el);
+            const col2 = document.getElementById('col2');
+            const col3 = document.getElementById('col3');
+            col2.innerHTML = '';
+            col3.innerHTML = '<div class="empty-msg">Select detail</div>';
+
+            const subs = fullData[key];
+            for (let s in subs) {
+                const div = document.createElement('div');
+                div.className = 'list-item';
+                div.innerHTML = `<span>${s}</span> <i class="fas fa-chevron-right"></i>`;
+                div.onclick = () => loadCol3(div, key, s);
+                col2.appendChild(div);
+            }
+        }
+
+
+       function loadCol3(el, key, sub) {
+    highlight('col2', el);
+    const col3 = document.getElementById('col3');
+    col3.innerHTML = '';
+    
+    fullData[key][sub].forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `<span>${item}</span>`;
+        
+        div.onclick = () => {
+            // 1. Data Save Karein (Main Category aur Sub Category dono)
+            localStorage.setItem("selectedMainCat", key);
+            localStorage.setItem("selectedSubCat", sub);
+            localStorage.setItem("selectedItem", item);
+
+            // 2. Redirect karein
+            window.location.href = "post-your-add.html"; 
+        };
+        
+        col3.appendChild(div);
+    });
+}
+
+        function highlight(colId, el) {
+            document.querySelectorAll(`#${colId} .list-item`).forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function goBack() {
+            document.getElementById('grid-view').style.display = 'grid';
+            document.getElementById('selection-view').style.display = 'none';
+            document.getElementById('view-label').innerText = "Choose a Category";
+        }
+    </script>
+</body>
+</html>

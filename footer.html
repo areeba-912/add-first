@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TameerMart | Premium Construction Store</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* :root {
+            --royal-blue: #090b95;
+            --dark-deep: #05064d;
+            --accent-gold: #3aa89b;
+            --soft-white: #f8f9fa;
+        } */
+           :root {
+    /* Main Branding Colors */
+    --royal-blue: #090b95;     /* Headers & Primary Links */
+    --dark-deep: #05064d;      /* Footer & Dark Text */
+    
+    /* Your New Choice: Marketplace Orange */
+    --accent-orange: #f98209;  
+    
+    /* Backgrounds & Neutral Tones */
+    --soft-white: #f8f9fa;     /* Page Background */
+    --pure-white: #ffffff;     /* Card Background */
+    --text-muted: #666666;     /* Secondary Text */
+}
+
+        body { font-family: 'Jost', sans-serif; background: #ffffff; color: #333; }
+
+        /* --- Header Upper --- */
+        .header-upper {
+            background-color: var(--royal-blue);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 28px;
+            color: white !important;
+            letter-spacing: 1px;
+        }
+
+        /* Search Box */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+        }
+        .search-container input {
+            border-radius: 50px;
+            padding: 10px 20px 10px 45px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transition: 0.3s;
+        }
+        .search-container input::placeholder { color: rgba(255,255,255,0.7); }
+        .search-container input:focus {
+            background: white;
+            color: var(--royal-blue);
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+            outline: none;
+        }
+        .search-container i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-orange);
+        }
+
+        /* Icons */
+        .icon-btn {
+            color: white;
+            font-size: 20px;
+            margin-left: 20px;
+            position: relative;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .icon-btn:hover { color: var(--accent-orange); transform: scale(1.1); }
+        .badge-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #ff4d4d;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- Navigation Lower --- */
+        .nav-lower {
+            background: var(--dark-deep);
+            padding: 10px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .nav-link-custom {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 5px 15px;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+        .nav-link-custom:hover { color: var(--accent-orange); }
+
+        .location-select {
+            background: transparent;
+            color: var(--accent-orange);
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* --- Premium Slider --- */
+        .carousel-item {
+            height: 650px;
+            background-size: cover;
+            background-position: center;
+        }
+        .overlay {
+            background: linear-gradient(to right, rgba(9, 11, 149, 0.9) 30%, rgba(9, 11, 149, 0.2) 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            max-width: 600px;
+        }
+        .btn-gold {
+            background: var(--accent-orange);
+            color: var(--royal-blue);
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 12px 35px;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-gold:hover { background: white; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* Slider Animation */
+        .carousel-item.active h1 { animation: fadeInUp 0.8s ease forwards; }
+        .carousel-item.active p { animation: fadeInUp 1s ease forwards; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal Styles */
+        .modal-content { border-radius: 20px; border: none; overflow: hidden; }
+        .modal-header-blue { background: var(--royal-blue); color: white; padding: 25px; text-align: center; }
+        .hidden { display: none; }
+        
+        .copyright {
+            font-size: 1rem;
+        }
+
+        .copyright a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <footer class="footer-section">
+    <div class="container">
+    <div class="row newsletter-box align-items-center p-4 p-md-5 mb-5">
+        <div class="col-lg-6 mb-3 mb-lg-0 text-white">
+            <h3 class="fw-bold mb-1">Get the Best Deals on Addfirst</h3>
+            <p class="mb-0 opacity-75">Join thousands of users buying and selling anything from mobiles to properties.</p>
+        </div>
+        <div class="col-lg-6">
+            <form class="d-flex gap-2">
+                <input type="email" class="form-control rounded-pill border-0 px-4" placeholder="Enter your email address">
+                <button class="btn btn-gold rounded-pill px-4 fw-bold">SUBSCRIBE</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row text-white g-4">
+        <div class="col-lg-4">
+            <a class="navbar-brand mb-3 d-block" href="#">
+                <i class="fa-solid fa-screwdriver-wrench smart-color"></i> Add<span class="smart-color">First</span>
+            </a>
+            <p class="opacity-75 pe-lg-5">
+                Pakistan's leading marketplace for used and new items. From cars and mobiles to jobs and services, find everything you need in one place.
+            </p>
+            <div class="social-links d-flex gap-3 mt-4">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+            <h5 class="fw-bold mb-4">Popular Categories</h5>
+            <ul class="list-unstyled footer-links">
+                <li><a href="#">Cars</a></li>
+                <li><a href="#">Flats for rent</a></li>
+                <li><a href="#">Mobile Phones</a></li>
+                <li><a href="#">Jobs</a></li>
+                <li><a href="#">Motorcycles</a></li>
+            </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-4">
+            <h5 class="fw-bold mb-4">About Us</h5>
+            <ul class="list-unstyled footer-links">
+                <li><a href="#">About OLX Group</a></li>
+                <li><a href="#">OLX Blog</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">OLX for Businesses</a></li>
+                <li><a href="#">Terms of use</a></li>
+            </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-4">
+            <h5 class="fw-bold mb-4">Help & Support</h5>
+            <ul class="list-unstyled footer-links">
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Sitemap</a></li>
+                <li><a href="#">Legal & Privacy info</a></li>
+                <li><a href="#">Safety Tips</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <hr class="mt-5 mb-4 border-light opacity-25">
+
+    <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start text-white opacity-75 small">
+           <p class="copyright">
+                    <i class="fal fa-copyright"></i> Copyright 2026 Designed by <a href="https://itgenesis.net"
+                        target="_blank"><span>IT Genesis</span></a>
+                </p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+            <div class="d-flex gap-2 justify-content-center justify-content-md-end">
+                <img src="https://www.olx.com.pk/assets/iconAppStore72x72.13a930615d2a1910606a.webp" alt="App Store" style="height: 30px;">
+                <img src="https://www.olx.com.pk/assets/iconGooglePlayStore72x72.df3a19b2186982979061.webp" alt="Play Store" style="height: 30px;">
+                <img src="https://www.olx.com.pk/assets/iconAppGallery_noinline.6092a9d739c77147c884f1f797d02716.svg" alt="App Gallery" style="height: 30px;">
+            </div>
+        </div>
+    </div>
+</div>
+</footer>
+
+<style>
+    /* Footer Styling */
+    .footer-section {
+        background-color: var(--royal-blue);
+        padding: 80px 0 30px;
+        margin-top: 50px;
+        border-top: 5px solid var(--accent-orange);
+    }
+
+    /* Newsletter Box inside Footer */
+    .newsletter-box {
+        background: var(--dark-deep);
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .footer-links a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+        color: var(--accent-orange);
+        padding-left: 5px;
+    }
+
+    /* Social Icons */
+    .social-links a {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .social-links a:hover {
+        background: var(--accent-orange);
+        color: var(--royal-blue);
+        transform: translateY(-5px);
+    }
+
+    .contact-info p {
+        color: rgba(255,255,255,0.8);
+        font-size: 14px;
+    }
+    .smart-color {
+        color: var(--accent-orange);
+    }
+</style>
+</body>
+</html>

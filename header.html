@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TameerMart | Premium Construction Store</title>
+
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+
+
+    <style>
+        /* :root {
+
+            --royal-blue: #090b95;
+
+            --dark-deep: #05064d;
+
+            --accent-gold: #4d9e95;
+
+            --soft-white: #f8f9fa;
+
+        } */
+
+:root {
+    /* Main Branding Colors */
+    --royal-blue: #090b95;     /* Headers & Primary Links */
+    --dark-deep: #05064d;      /* Footer & Dark Text */
+    
+    /* Your New Choice: Marketplace Orange */
+    --accent-orange: #f98209;  
+    
+    /* Backgrounds & Neutral Tones */
+    --soft-white: #f8f9fa;     /* Page Background */
+    --pure-white: #ffffff;     /* Card Background */
+    --text-muted: #666666;     /* Secondary Text */
+}
+
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: #ffffff;
+            color: #333;
+        }
+
+
+
+        /* --- Header Upper --- */
+
+        .header-upper {
+
+            background-color: var(--royal-blue);
+
+            padding: 15px 0;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+        }
+
+
+
+        .navbar-brand {
+
+            font-weight: 700;
+
+            font-size: 28px;
+
+            color: white !important;
+
+            letter-spacing: 1px;
+
+        }
+
+
+
+        /* Search Box */
+
+        .search-container {
+
+            position: relative;
+
+            max-width: 500px;
+
+            width: 100%;
+
+        }
+
+        .search-container input {
+
+            border-radius: 50px;
+
+            padding: 10px 20px 10px 45px;
+
+            border: 2px solid rgba(255, 255, 255, 0.2);
+
+            background: rgba(255, 255, 255, 0.1);
+
+            color: white;
+
+            transition: 0.3s;
+
+        }
+
+        .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-container input:focus {
+
+            background: white;
+
+            color: var(--royal-blue);
+
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+
+            outline: none;
+
+        }
+
+        .search-container i {
+
+            position: absolute;
+
+            left: 18px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--accent-orange) !important;
+
+        }
+
+
+
+        /* Icons */
+
+        .icon-btn {
+
+            color: white;
+
+            font-size: 20px;
+
+            margin-left: 20px;
+
+            position: relative;
+
+            transition: 0.3s;
+
+            text-decoration: none;
+
+        }
+
+        .icon-btn:hover {
+            color: var(--accent-orange) !important;
+            transform: scale(1.1);
+        }
+
+        .badge-count {
+
+            position: absolute;
+
+            top: -8px;
+
+            right: -10px;
+
+            background: #ff4d4d;
+
+            font-size: 10px;
+
+            padding: 2px 6px;
+
+            border-radius: 50%;
+
+        }
+
+
+
+        /* --- Navigation Lower --- */
+
+        .nav-lower {
+
+            background: var(--dark-deep);
+
+            padding: 10px 0;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+            position: relative;
+
+            z-index: 9999;
+
+        }
+
+        .nav-lower .container {
+
+            display: flex;
+
+            flex-wrap: nowrap !important;
+
+        }
+
+        .custom-scroll {
+
+            overflow-x: auto;
+
+            scrollbar-width: none;
+
+            -webkit-overflow-scrolling: touch;
+
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+
+            display: none;
+
+        }
+
+        .nav-link-custom {
+
+            color: rgba(255, 255, 255, 0.9);
+
+            text-decoration: none;
+
+            font-size: clamp(10px, 1vw, 14px);
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            padding: 5px 15px;
+
+            transition: 0.3s;
+
+            letter-spacing: 0.5px;
+
+            white-space: nowrap;
+
+        }
+
+        .nav-link-custom:hover {
+            color: var(--accent-orange) !important;
+        }
+
+
+
+        .location-select {
+
+            background: transparent;
+
+            color: var(--accent-orange) !important;
+
+            border: none;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            outline: none;
+
+        }
+
+
+
+        /* --- Premium Slider --- */
+
+        .carousel-item {
+
+            height: 650px;
+
+            background-size: cover;
+
+            background-position: center;
+
+        }
+
+        .overlay {
+
+            background: linear-gradient(to right, rgba(9, 11, 149, 0.9) 30%, rgba(9, 11, 149, 0.2) 100%);
+
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+        .glass-card {
+
+            background: rgba(255, 255, 255, 0.1);
+
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            color: white;
+
+            max-width: 600px;
+
+            margin-top: 60px;
+
+            margin-left: 60px;
+
+        }
+
+        .btn-gold {
+
+            background: var(--accent-orange);
+
+            color: var(--royal-blue);
+
+            font-weight: 700;
+
+            border-radius: 50px;
+
+            padding: 12px 35px;
+
+            transition: 0.3s;
+
+            border: none;
+
+        }
+
+        .btn-gold:hover {
+            background: var(--accent-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+        /* Slider Animation */
+
+        .carousel-item.active h1 {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .carousel-item.active p {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+
+        /* Modal Styles */
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-header-blue {
+            background: var(--royal-blue);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Mobile responsive adjustments */
+
+        @media (max-width: 768px) {
+
+            .glass-card {
+
+                margin-top: 40px;
+
+                margin-left: 0;
+
+                padding: 25px;
+
+                text-align: center;
+
+            }
+
+
+
+            .carousel-item {
+
+                height: 500px !important;
+
+            }
+
+
+
+            .glass-card h1.display-3 {
+
+                font-size: 2rem !important;
+
+            }
+
+            .navbar-brand {
+
+                font-size: 24px !important;
+
+            }
+
+        }
+
+        @media (max-width: 320px) {
+
+            .navbar-brand {
+
+                font-size: 20px !important;
+
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-link-custom {
+
+                font-size: 11px !important;
+
+                padding: 5px 8px !important;
+
+            }
+
+            @media (max-width: 768px) {
+
+                .ms-3 {
+
+                    margin-left: 10px !important;
+
+                }
+
+                .location-select {
+
+                    font-size: 11px;
+
+                }
+
+            }
+
+        }
+
+        /* MEGA MENU STYLING */
+
+        .mega-menu {
+
+            display: none;
+
+            position: absolute;
+
+            top: 100%;
+
+            left: 0;
+
+            width: 100%;
+
+            background: #ffffff;
+
+            padding: 30px 5%;
+
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+
+            z-index: 999999 !important;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+
+            border-bottom: 4px solid var(--accent-orange);
+
+        }
+
+
+
+        .mega-menu.active {
+
+            display: grid !important;
+
+            animation: fadeInDown 0.3s ease;
+
+        }
+
+
+
+        .menu-col h4 {
+
+            color: var(--royal-blue);
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+
+            border-bottom: 1px solid #eee;
+
+            padding-bottom: 5px;
+
+        }
+
+
+
+        .menu-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .menu-col ul li a {
+
+            color: #555;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+
+        }
+
+
+
+        .menu-col ul li a:hover {
+
+            color: var(--accent-orange);
+
+            padding-left: 5px;
+
+        }
+
+
+
+        @keyframes fadeInDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+
+        .rotate {
+            transform: rotate(180deg);
+        }
+
+        .mega-menu {
+
+            display: none;
+
+            position: absolute;
+
+            top: 100%;
+
+            left: 0;
+
+            width: 100%;
+
+            background: #ffffff;
+
+            padding: 30px 5%;
+
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+
+            z-index: 9999;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+
+            border-bottom: 4px solid var(--accent-orange);
+
+        }
+
+      /* Premium SELL Button with Blue-Orange Gradient */
+.btn-sell {
+    /* Background wahi gradient jo niche ke buttons mein hai */
+    background: linear-gradient(90deg, var(--royal-blue) 0%, #f98209 100%) !important;
+    background-size: 200% auto;
+    
+    color: white !important;
+    font-weight: 800;
+    font-size: 15px;
+    border-radius: 50px;
+    padding: 8px 22px;
+    
+    /* OLX style thick border but with modern feel */
+    border: 4px solid white !important; 
+    
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: 0.5s all ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-left: 20px;
+    text-transform: uppercase;
+}
+
+.btn-sell:hover {
+    /* Hover par rang move hoga */
+    background-position: right center !important;
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(249, 130, 9, 0.4);
+    color: white !important;
+    border-color: var(--soft-white) !important;
+}
+
+.btn-sell i {
+    font-size: 20px;
+    /* Plus icon ko thoda aur highlight karne ke liye */
+}
+
+        /* Mobile par button chota dikhane ke liye */
+        @media (max-width: 768px) {
+            .btn-sell {
+                padding: 5px 12px;
+                font-size: 12px;
+                margin-left: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+<header class="header-upper">
+    <div class="container d-flex justify-content-between align-items-center">
+        <button class="mobile-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" style="background:none; border:none; color:white;">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <a class="navbar-brand" href="index.html">
+            <i class="fa-solid fa-screwdriver-wrench me-2" style="color: var(--accent-orange);"></i>Add<span style="color: var(--accent-orange);">first</span>
+        </a>
+
+        <div class="search-container d-none d-lg-block">
+            <i class="fa fa-search"></i>
+            <input type="text" class="form-control" placeholder="Find Cars Mobile Phones and more...">
+        </div>
+
+        <div class="d-flex align-items-center">
+            <a href="wishlist.html" class="icon-btn d-none d-sm-inline">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge-count" style="background: var(--accent-orange); color: var(--royal-blue);">0</span>
+            </a>
+            <a href="javascript:void(0)" class="icon-btn" data-bs-toggle="modal" data-bs-target="#authModal">
+                <i class="fa-regular fa-circle-user"></i>
+            </a>
+            <a href="choose-category.html" class="btn-sell">
+                <i class="fa-solid fa-plus"></i>
+                <span>SELL</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<nav class="nav-lower sticky-top">
+    <div class="container d-flex align-items-center">
+        <div class="nav-links d-flex align-items-center">
+            <div class="all-cat-trigger" id="allCatTrigger">
+                <i class="fas fa-bars-staggered"></i> ALL CATEGORIES <i class="fas fa-chevron-down" id="arrow-icon" style="font-size: 10px;"></i>
+            </div>
+            <div class="custom-scroll d-none d-lg-flex">
+                <a href="mobile-phone.html" class="nav-link-custom">Mobile Phones</a>
+                <a href="mobile-phone.html" class="nav-link-custom">Cars</a>
+                <a href="mobile-phone.html" class="nav-link-custom">Motorcycles</a>
+                <a href="mobile-phone.html" class="nav-link-custom">Houses</a>
+                <a href="mobile-phone.html" class="nav-link-custom">Audio Video</a>
+
+            </div>
+        </div>
+
+        <div class="location-wrapper text-white d-flex align-items-center ms-auto" style="font-size: 13px;">
+            <i class="fa-solid fa-location-dot me-1 text-orange"></i> 
+            <span class="d-none d-sm-inline">Deliver to:</span>
+            <select class="location-select">
+                <option>Karachi</option>
+                <option>Lahore</option>
+                <option>Islamabad</option>
+            </select>
+        </div>
+    </div>
+
+            <div class="mega-menu" id="megaMenu">
+
+                <div class="menu-col">
+
+                    <h4>Mobiles</h4>
+
+                    <ul>
+
+                        <li><a href="#">Mobile Phones</a></li>
+
+                        <li><a href="#">Accessories</a></li>
+
+                        <li><a href="#">Tablets</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Bikes</h4>
+
+                    <ul>
+
+                        <li><a href="#">Motorcycles</a></li>
+
+                        <li><a href="#">Bicicles</a></li>
+
+                        <li><a href="#">Spare Parts</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Jobs</h4>
+
+                    <ul>
+
+                        <li><a href="#">Others Job</a></li>
+
+                        <li><a href="#">Online Jobs</a></li>
+
+                        <li><a href="#">Sales</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Furniture</h4>
+
+                    <ul>
+
+                        <li><a href="#">Beds & Wardrobes</a></li>
+
+                        <li><a href="#">Sofas & chairs</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Vehicles</h4>
+
+                    <ul>
+
+                        <li><a href="#">cars</a></li>
+
+                        <li><a href="#">car accessories</a></li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <div class="menu-col">
+
+                    <h4>Services</h4>
+
+                    <ul>
+
+                        <li><a href="#">Other Services</a></li>
+
+                        <li><a href="#">Car Rental</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Property for Rent</h4>
+
+                    <ul>
+
+                        <li><a href="#">Houses</a></li>
+
+                        <li><a href="#">Land & Flats</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Property for Sales</h4>
+
+                    <ul>
+
+                        <li><a href="#">Houses</a></li>
+
+                        <li><a href="#">Appartment & Flats</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Animals</h4>
+
+                    <ul>
+
+                        <li><a href="#">Hens</a></li>
+
+                        <li><a href="#">Cats</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Electronics & Appliances</h4>
+
+                    <ul>
+
+                        <li><a href="#">Computer & Accessories</a></li>
+
+                        <li><a href="#">Telivision & Accessories</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Books,Sports & Hobbies</h4>
+
+                    <ul>
+
+                        <li><a href="#">Books & Magazines</a></li>
+
+                        <li><a href="#">Gym & Fitness</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="menu-col">
+
+                    <h4>Kids</h4>
+
+                    <ul>
+
+                        <li><a href="#">Toys</a></li>
+
+                        <li><a href="#">Kids Vehicles</a></li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">MENU</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <div class="p-3 mb-2" style="background: rgba(255,255,255,0.05);">
+            <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="Search...">
+        </div>
+        <a href="mobile-phone.html" class="mobile-nav-link"><i class="fas fa-mobile-alt me-2"></i> Mobile Phones</a>
+        <a href="mobile-phone.html" class="mobile-nav-link"><i class="fas fa-car me-2"></i> Cars</a>
+        <a href="mobile-phone.html" class="mobile-nav-link"><i class="fas fa-motorcycle me-2"></i> Motorcycles</a>
+        <a href="mobile-phone.html" class="mobile-nav-link"><i class="fas fa-home me-2"></i> Houses</a>
+        <a href="mobile-phone.html" class="mobile-nav-link"><i class="fas fa-tv me-2"></i> Audio Video</a>
+        <hr class="text-secondary">
+        <a href="wishlist.html" class="mobile-nav-link"><i class="far fa-heart me-2"></i> My Wishlist</a>
+        <a href="#" class="mobile-nav-link"><i class="fas fa-info-circle me-2"></i> Help & Support</a>
+    </div>
+</div>
+
+
+    <!-- auth model login signup -->
+
+    <div class="modal fade" id="authModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content shadow-lg">
+
+                <div id="login-form">
+
+                    <div class="modal-header-blue" style="background:#3aa89b">
+
+                        <h4 class="fw-bold mb-0">Welcome</h4>
+
+                        <p class="small mb-0">Login to your account</p>
+
+                    </div>
+
+                    <div class="modal-body p-4">
+
+                        <form>
+
+                            <div class="mb-3"><label class="small fw-bold">Email</label><input type="email"
+                                    class="form-control" required></div>
+
+                            <div class="mb-3"><label class="small fw-bold">Password</label><input type="password"
+                                    class="form-control" required></div>
+
+                            <button class="btn btn-primary w-100 py-2 mb-3"
+                                style="background:#f98209; border:none;">LOGIN</button>
+
+                            <p class="text-center small">New user? <a href="#" onclick="toggleAuth(true)"
+                                    class="fw-bold" style="color:#090b95">Register Here</a></p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <div id="signup-form" class="hidden">
+
+                    <div class="modal-header-blue" style="background:#f98209">
+
+                        <h4 class="fw-bold mb-0">Create Account</h4>
+
+                        <p class="small mb-0">Join the TameerMart family</p>
+
+                    </div>
+
+                    <div class="modal-body p-4">
+
+                        <form>
+
+                            <div class="mb-3"><label class="small fw-bold">Full Name</label><input type="text"
+                                    class="form-control" required></div>
+
+                            <div class="mb-3"><label class="small fw-bold">Email</label><input type="email"
+                                    class="form-control" required></div>
+
+                            <div class="mb-3"><label class="small fw-bold">Password</label><input type="password"
+                                    class="form-control" required></div>
+
+                            <button class="btn btn-success w-100 py-2 mb-3 "
+                                style="background-color: #f98209;">REGISTER</button>
+
+                            <p class="text-center small">Already a member? <a href="#" onclick="toggleAuth(false)"
+                                    class="fw-bold text-success">Login Now</a></p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <style>
+/* Trigger Styling */
+.all-cat-trigger {
+    cursor: pointer; color: white; padding: 10px 15px; 
+    font-weight: 700; font-size: 13px; display: flex; 
+    align-items: center; gap: 10px; background: rgba(255,255,255,0.1); 
+    border-radius: 5px; margin-right: 15px;
+}
+
+/* Mega Menu Responsive */
+.mega-menu {
+    display: none; position: absolute; width: 100%; 
+    left: 0; top: 100%; background: white; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    padding: 30px 0; z-index: 1050;padding-left: 30px; border-bottom: 4px solid var(--accent-orange);
+}
+.mega-menu.active { display: block; }
+
+/* Mobile Menu Scroll */
+@media (max-width: 991px) {
+    .mega-menu {
+        position: fixed; height: 100vh; overflow-y: auto; top: 110px;
+    }
+}
+
+.menu-col h4 { color: #090b95; font-size: 15px; font-weight: 700; border-bottom: 1px solid #eee; margin-bottom: 10px; }
+.menu-col ul { list-style: none; padding: 0; }
+.menu-col ul li a { text-decoration: none; color: #555; font-size: 13px; display: block; padding: 4px 0; }
+.rotate { transform: rotate(180deg); transition: 0.3s; }
+
+/* --- Mobile Menu Styles --- */
+.mobile-menu-btn {
+    display: none; /* Desktop par chhupa rahega */
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Offcanvas/Sidebar Custom Styling */
+.offcanvas {
+    background-color: var(--dark-deep) !important;
+    width: 280px !important;
+}
+
+.offcanvas-header {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.offcanvas-title {
+    color: white;
+    font-weight: 700;
+}
+
+.mobile-nav-link {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.mobile-nav-link:hover {
+    background: var(--royal-blue);
+    color: var(--accent-orange);
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 991px) {
+    .mobile-menu-btn {
+        display: block; /* Mobile par dikhega */
+    }
+
+     .search-container {
+        display: none !important; /* Mobile par purana menu chupa den */
+    }
+
+    .nav-lower .container {
+        justify-content: space-between !important;
+    }
+}
+
+/* Location side par rakhne ke liye */
+.location-wrapper {
+    margin-left: auto; /* Isse location hamesha right side push ho jayegi */
+}
+</style>
+
+<script>
+
+    // Click to toggle
+    trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.classList.toggle('active');
+        icon.classList.toggle('rotate');
+    });
+
+    // Close on outside click
+    window.addEventListener('click', () => {
+        menu.classList.remove('active');
+        icon.classList.remove('rotate');
+    });
+
+    // Stop propagation inside menu
+    menu.addEventListener('click', (e) => e.stopPropagation());
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        function toggleAuth(showSignup) {
+
+            document.getElementById('login-form').classList.toggle('hidden', showSignup);
+
+            document.getElementById('signup-form').classList.toggle('hidden', !showSignup);
+
+        }
+
+
+
+
+
+    </script>
+
+    <script>
+
+        const trigger = document.getElementById('allCatTrigger');
+
+        const menu = document.getElementById('megaMenu');
+
+        const icon = document.getElementById('arrow-icon');
+
+
+
+        trigger.addEventListener('click', function () {
+
+            menu.classList.toggle('active');
+
+            icon.classList.toggle('rotate');
+
+        });
+
+
+
+        // Bahar click karne par menu band ho jaye
+
+        window.addEventListener('click', function (e) {
+
+            if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+
+                menu.classList.remove('active');
+
+                icon.classList.remove('rotate');
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+
+/* Navbar */
+header {
+    padding: 20px;
+}
+.container-nav {
+    display: flex;
+    justify-content: space-between ;
+    align-items: center;
+}
+.nav{
+    list-style: none;
+}
+nav a {
+    margin: 15px;
+    text-decoration: none;
+    color: #332d2dff;
+}
+/* .nav-buttons a {
+    margin-right: 15px;
+} */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+.signup {
+    background: #f48c06;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 500;
+    border: none;
+}
+/* MAIN Section */
+.container-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    margin: 40px;
+}
+.hero-img{
+    display: flex;
+    width: 90%;
+}
+
+.main-text {
+    max-width: 50%;
+}
+.container-main h1 {
+    font-size: 48px;
+     margin: 40px;
+}
+.container-main h4 {
+    color: #d56b1fff;
+     margin: 40px;
+}
+.container-main p {
+    margin-bottom: 15px;
+    margin: 40px;
+}
+.find-btn {
+    background-color: orange;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 25px;
+    color: #fff;
+    margin: 40px;
+}
+.demo-btn {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Services */
+.container-services {
+    text-align: center;
+    padding: 50px 0;
+}
+.service-item {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+.service-list {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+.service {
+    width: 22%;
+    text-align: center;
+}
+.service img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+/* Destinations */
+.container-destinations {
+    text-align: center;
+    padding: 50px 0;
+}
+.destination-list {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+.destination {
+    width: 30%;
+}
+.destination img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Booking */
+.booking-container {
+    padding: 50px;
+}
+.booking-content {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+.steps {
+    width: 50%;
+}
+.step {
+    display: flex;
+    margin-bottom: 20px;
+}
+.step span {
+    background-color: orange;
+    border-radius: 50%;
+    padding: 10px;
+    margin-right: 15px;
+}
+.trip-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Testimonials */
+.testimonials {
+    text-align: center;
+    padding: 50px 0;
+}
+blockquote {
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* Partners */
+.partners {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 30px 0;
+}
+
+/* Subscribe */
+.subscribe {
+    background-color: #f5f5f5;
+    padding: 40px 0;
+    text-align: center;
+}
+.subscribe form {
+    margin-top: 20px;
+}
+.subscribe input {
+    padding: 10px;
+    width: 250px;
+}
+.subscribe button {
+    padding: 10px 20px;
+    background-color: orange;
+    border: none;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+    color: #fff;
+    padding: 40px 0;
+}
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+.footer-section {
+    width: 22%;
+}
+.footer-section a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin: 5px 0;
+}
+.footer-section h4 {
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+/* headings */
+h1, h2, h3, h4 {
+    color: #181818;
+    font-weight: 600;
+}
+
+/* Highlight orange color */
+.find-btn, .signup, .subscribe button {
+    background-color: #f48c06;
+    color: #fff;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+.find-btn:hover, .signup:hover, .subscribe button:hover {
+    background-color: #ff9100;
+}
+
+
+
+

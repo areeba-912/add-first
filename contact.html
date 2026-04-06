@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/common.js"></script> 
+
+  <style>
+        :root { --royal-blue: #090b95; --teal: #3aa89b; }
+        body { font-family: 'Poppins', sans-serif; background: #f0f4f8; color: #333; }
+
+        .contact-container { margin-top: 60px; margin-bottom: 60px; }
+        
+        .contact-info-box {
+            background: linear-gradient(135deg, var(--royal-blue), #05064d);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(9, 11, 149, 0.3);
+        }
+
+        .contact-form-box {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .custom-input {
+            border: none;
+            border-bottom: 2px solid #eee;
+            border-radius: 0;
+            padding: 12px 5px;
+            margin-bottom: 25px;
+        }
+        .custom-input:focus {
+            box-shadow: none;
+            border-bottom-color: var(--teal);
+        }
+
+        .btn-submit {
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background: var(--royal-blue); transform: translateY(-3px); }
+
+        .info-item { display: flex; align-items: center; margin-bottom: 30px; }
+        .info-item i {
+            font-size: 20px; color: var(--teal);
+            background: rgba(255,255,255,0.1);
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; margin-right: 15px;
+        }
+    </style>
+
+</head>
+<body>
+    
+    <div id="header-container"></div>
+    
+    <main>
+    
+<div class="container contact-container">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="contact-info-box">
+                <h2 class="fw-bold mb-4">Get In Touch</h2>
+                <p class="opacity-75 mb-5">Have a question or a project in mind? Our team is available 24/7 to assist you.</p>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div><p class="small mb-0 opacity-75">Phone Number</p><h6 class="mb-0">+92 321 4567890</h6></div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div><p class="small mb-0 opacity-75">Email Address</p><h6 class="mb-0">info@tameermart.pk</h6></div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div><p class="small mb-0 opacity-75">Head Office</p><h6 class="mb-0">DHA Phase 5, Lahore, PK</h6></div>
+                </div>
+
+                <div class="mt-5 pt-4">
+                    <h6 class="mb-3">Connect With Us</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="contact-form-box">
+                <h3 class="fw-bold mb-4" style="color: var(--royal-blue);">Send Us a Message</h3>
+                <form>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="small fw-bold">Full Name</label>
+                            <input type="text" class="form-control custom-input" placeholder="Enter your name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small fw-bold">Email Address</label>
+                            <input type="email" class="form-control custom-input" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    <label class="small fw-bold">Subject</label>
+                    <input type="text" class="form-control custom-input" placeholder="Project Inquiry">
+                    
+                    <label class="small fw-bold">Your Message</label>
+                    <textarea class="form-control custom-input" rows="4" placeholder="How can we help you?"></textarea>
+                    
+                    <button type="submit" class="btn btn-submit shadow-sm w-100">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </main>
+    
+    <div id="footer-container"></div>
+    <script src="main.js"></script>
+</body>
+</html>

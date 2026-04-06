@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLX - Find Cars Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f7f8f8;
+        }
+        :root {
+            /* Primary color changed to Blue and Accent to Orange */
+            --primary: #05064d; 
+            --accent: #f96922;
+            --gradient: linear-gradient(135deg, #f96922 0%, #007bff 100%);
+            --bg-light: #f4f7f6;
+        }
+
+
+        /* --- NEW: Secondary Header/Nav for Motors --- */
+        .motors-nav {
+            background: white;
+            border-bottom: 1px solid #ced4d6;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            height: 50px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--accent) !important;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 15px 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        /* --- Dropdown Specific Styling --- */
+        .dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            display: none; /* Default hidden */
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        /* Hover karne par dropdown dikhega */
+        .dropdown-wrapper:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f2f4f5;
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            font-size: 16px;
+            color: #406367;
+        }
+
+        /* --- Hero Section Wrapper --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            background: url('assets/imgi_63_use-cars-banner-v3.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 47, 52, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Search Box Container */
+        .search-contain {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 10px;
+        }
+
+        .filters-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ced4d6;
+            border-radius: 4px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .search-field i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .search-field input, .search-field select {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-search {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+
+        .btn-search:hover { background-color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .hero-section { height: auto; padding: 60px 0; }
+            .hero-content h1 { font-size: 24px; }
+            .input-row, .filters-row { grid-template-columns: 1fr; }
+            .nav-container { gap: 10px; overflow-x: auto; white-space: nowrap; }
+        }
+    </style>
+    <style>
+    /* Section General Styling */
+    .motors-section {
+        padding: 40px 0;
+        background-color: #ffffff;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+    .section-heading {
+        font-size: 24px;
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    /* Tabs Styling */
+    .tabs-wrapper {
+        display: flex;
+        gap: 25px;
+        border-bottom: 1px solid #ced4d6;
+        margin-bottom: 25px;
+    }
+    .tab-btn {
+        background: none;
+        border: none;
+        padding: 10px 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #406367;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: 0.3s;
+    }
+    .tab-btn.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+    }
+
+    /* Brands Grid Styling */
+    .brand-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    .brand-box {
+        border: 1px solid #ced4d6;
+        border-radius: 8px;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .brand-box:hover {
+        border-color: var(--accent);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .brand-box img {
+        width: 35px;
+        height: auto;
+    }
+    .brand-box span {
+        font-size: 14px;
+        font-weight: 500;
+        color: #002f34;
+    }
+
+    /* Explore Grid Styling */
+    .explore-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+    .explore-card {
+        background: #f2f4f5;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        cursor: pointer;
+        min-height: 80px;
+        transition: transform 0.2s;
+    }
+    .explore-card:hover {
+        transform: translateY(-5px);
+    }
+    .explore-text h3 {
+        margin: 0;
+        font-size: 18px;
+        color: var(--primary);
+    }
+    .explore-text p {
+        margin: 5px 0 0 0;
+        font-size: 13px;
+        color: #406367;
+        line-height: 1.4;
+    }
+    .explore-card img {
+        width: 80px;
+        height: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .brand-grid { grid-template-columns: repeat(2, 1fr); }
+        .explore-grid { grid-template-columns: 1fr; }
+    }
+</style>
+<style>
+    /* Section Header Styling */
+    .featured-ads-section {
+        padding: 40px 0;
+        background-color: #f7f8f8;
+    }
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    .view-more {
+        color: var(--accent);
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 14px;
+        border-bottom: 2px solid transparent;
+    }
+    .view-more:hover {
+        border-bottom-color: var(--accent);
+    }
+
+    /* Ads Grid Layout */
+    .ads-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    /* Professional Ad Card */
+    .ad-card {
+        background: white;
+        border: 1px solid #ced4d6;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .ad-card:hover {
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .image-wrapper {
+        position: relative;
+        height: 180px;
+    }
+    .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .featured-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--accent);
+        color: var(--primary);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+    .wishlist-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    /* Details Styling */
+    .ad-details {
+        padding: 15px;
+    }
+    .price {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 5px;
+    }
+    .car-title {
+        font-size: 16px;
+        color: var(--primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 5px;
+    }
+    .car-meta {
+        font-size: 13px;
+        color: #406367;
+        margin-bottom: 10px;
+    }
+    .location-time {
+        font-size: 12px;
+        color: #757575;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Responsive adjustment */
+    @media (max-width: 600px) {
+        .ads-grid {
+            grid-template-columns: 1fr; 
+        }
+    }
+</style>
+<style>
+    /* Dealer Section Styling */
+    .dealers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 10px;
+    }
+    .dealer-card {
+        background: #fff;
+        border: 1px solid #ced4d6;
+        border-radius: 4px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    .dealer-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .dealer-card img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    /* News Section Layout */
+    .news-main-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 25px;
+    }
+
+    /* Featured News (Big Card) */
+    .news-featured {
+        cursor: pointer;
+    }
+    .news-img-box {
+        width: 100%;
+        height: 280px;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+    .news-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+    }
+    .news-featured:hover img {
+        transform: scale(1.05);
+    }
+    .news-date {
+        font-size: 13px;
+        color: #757575;
+    }
+    .news-content h3 {
+        margin: 10px 0;
+        font-size: 22px;
+        color: var(--primary);
+        line-height: 1.3;
+    }
+    .news-content p {
+        font-size: 14px;
+        color: #406367;
+        line-height: 1.6;
+    }
+
+    /* Sidebar News (Small Items) */
+    .news-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .news-item {
+        display: flex;
+        gap: 15px;
+        cursor: pointer;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f2f4f5;
+    }
+    .news-item:last-child { border-bottom: none; }
+    .news-item img {
+        width: 110px;
+        height: 80px;
+        border-radius: 6px;
+        object-fit: cover;
+    }
+    .news-info h4 {
+        margin: 0 0 5px 0;
+        font-size: 15px;
+        color: var(--primary);
+        line-height: 1.4;
+    }
+    .news-info span {
+        font-size: 12px;
+        color: #757575;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+        .news-main-grid {
+            grid-template-columns: 1fr;
+        }
+        .news-img-box {
+            height: 220px;
+        }
+        .dealers-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+<style>
+    /* Links Section Styling */
+    .seo-links-section {
+        padding: 40px 0;
+        background-color: #fff;
+        border-top: 1px solid #f2f4f5;
+    }
+    .seo-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+    .links-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 12px 20px;
+    }
+    .links-grid a {
+        font-size: 14px;
+        color: #406367;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+    .links-grid a:hover {
+        color: var(--primary);
+        text-decoration: underline;
+    }
+
+    /* Content Section Styling */
+    .content-text-section {
+        padding: 20px 0 60px 0;
+        background-color: #fff;
+    }
+    .text-block {
+        margin-bottom: 30px;
+    }
+    .text-block h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 12px;
+    }
+    .text-block p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #406367;
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .links-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+        .links-grid { grid-template-columns: 1fr; }
+        .seo-title { font-size: 18px; }
+        .text-block h3 { font-size: 16px; }
+    }
+</style>
+</head>
+<body>
+        <div id="header-container"></div>
+
+    <nav class="motors-nav">
+        <div class="nav-container">
+            <a href="#" class="nav-link">Used Cars</a>
+            <a href="#" class="nav-link">New Cars</a>
+            <a href="#" class="nav-link">Car Comparison</a>
+            <a href="#" class="nav-link">Car Reviews</a>
+            <a href="#" class="nav-link">Car Finance</a>
+            <a href="#" class="nav-link">Car Inspections</a>
+            <a href="#" class="nav-link">Car Insurance</a>
+            
+            <div class="dropdown-wrapper">
+                <span class="nav-link">More <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i></span>
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item"><i class="fa-solid fa-dharmachakra"></i> Car Tyres</a>
+                    <a href="#" class="dropdown-item"><i class="fa-solid fa-file-invoice"></i> Auction Sheet</a>
+                    <a href="#" class="dropdown-item"><i class="fa-solid fa-battery-full"></i> Car Batteries</a>
+                    <a href="#" class="dropdown-item"><i class="fa-solid fa-blog"></i> Blogs</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Find Your Dream Car in Pakistan</h1>
+
+            <div class="search-contain">
+                <div class="input-row">
+                    <div class="search-field">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search for Cars, Brands or Models">
+                    </div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" placeholder="Select Your City">
+                    </div>
+                </div>
+
+                <div class="filters-row">
+                    <div class="search-field">
+                        <i class="fa-solid fa-tags"></i>
+                        <select>
+                            <option value="">Budget Range</option>
+                            <option>Under 15 Lac</option>
+                            <option>15 - 30 Lac</option>
+                            <option>30+ Lac</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <select>
+                            <option value="">Mileage (Kms)</option>
+                            <option>0 - 30,000</option>
+                            <option>30,000 - 60,000</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <select>
+                            <option value="">Model Year</option>
+                            <option>2026</option>
+                            <option>2025</option>
+                            <option>2024</option>
+                        </select>
+                    </div>
+                    <button class="btn-search">Find Cars</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="motors-section">
+    <div class="container">
+        <h2 class="section-heading">Browse Top Used Cars</h2>
+        
+        <div class="tabs-wrapper">
+            <button class="tab-btn active">By Brand</button>
+            <button class="tab-btn">By Model</button>
+            <button class="tab-btn">By City</button>
+            <button class="tab-btn">By Budget</button>
+        </div>
+
+        <div class="brand-grid">
+            <div class="brand-box">
+                <img src="motors/imgi_4_Suzuki_logo_bbfd3ebd59.png" alt="Suzuki">
+                <span>Suzuki</span>
+            </div>
+            <div class="brand-box">
+                <img src="motors/imgi_5_make_toyota_4b5fbfbc84.png" alt="Toyota">
+                <span>Toyota</span>
+            </div>
+            <div class="brand-box">
+                <img src="motors/imgi_6_make_honda_7e31a5df11.png" alt="Honda">
+                <span>Honda</span>
+            </div>
+            <div class="brand-box">
+                <img src="motors/imgi_7_make_daihatsu_f0b07e80cc.png" alt="Daihatsu">
+                <span>Daihatsu</span>
+            </div>
+            <div class="brand-box">
+                <img src="motors/imgi_8_make_nissan_3c7f677fe1.png" alt="Nissan">
+                <span>Nissan</span>
+            </div>
+            <div class="brand-box">
+                <img src="motors/imgi_9_make_mitsubishi_f8982ef942.png" alt="Mitsubishi">
+                <span>Mitsubishi</span>
+            </div>
+            <div class="brand-box">
+                <img src="motors/imgi_10_make_hyundai_c65590f927.png" alt="Hyundai">
+                <span>Hyundai</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="motors-section">
+    <div class="container">
+        <h2 class="section-heading">Discover More with Motors</h2>
+        
+        <div class="explore-grid">
+            <div class="explore-card">
+                <div class="explore-text">
+                    <h3>Latest Cars</h3>
+                    <p>Check out the newest arrivals</p>
+                </div>
+                <img src="motors/imgi_60_new-cars.png" alt="New Cars">
+            </div>
+
+            <div class="explore-card">
+                <div class="explore-text">
+                    <h3>Compare Cars</h3>
+                    <p>Find the best value for money</p>
+                </div>
+                <img src="motors/imgi_61_car-comparison.png" alt="Comparison">
+            </div>
+
+            <div class="explore-card">
+                <div class="explore-text">
+                    <h3>Expert Reviews</h3>
+                    <p>Honest opinions from car experts</p>
+                </div>
+                <img src="motors/imgi_62_car-reviews.png" alt="Reviews">
+            </div>
+
+            <div class="explore-card">
+                <div class="explore-text">
+                    <h3>Get Inspected</h3>
+                    <p>Verify car condition before buying</p>
+                </div>
+                <img src="motors/imgi_63_car-inspection.png" alt="Inspection">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured-ads-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-heading">Featured Car Listings</h2>
+            <a href="#" class="view-more">Browse All</a>
+        </div>
+
+        <div class="ads-grid">
+            
+            <div class="ad-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=2070" alt="Car Image">
+                    <span class="featured-badge">FEATURED</span>
+                    <button class="wishlist-btn"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                
+                <div class="ad-details">
+                    <div class="price">Rs 27.25 Lacs</div>
+                    <div class="car-title">Mercedes c180 kompressor</div>
+                    <div class="car-meta">
+                        <span>200,000 KM</span> • <span>2005</span>
+                    </div>
+                    <div class="location-time">
+                        Johar Town, Lahore • Just Now
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="motors-section">
+    <div class="container">
+        <h2 class="section-heading">Trusted Car Dealers</h2>
+        <div class="dealers-grid">
+            <div class="dealer-card">
+                <img src="assets/dealer/imgi_107_BISMILLAH_MOTORS_1574279472.png" alt="Cars Empire">
+            </div>
+            <div class="dealer-card">
+                <img src="assets/dealer/imgi_112_Mehar_Super_Star_a968ccb332.png" alt="Muaaz Motors">
+            </div>
+            <div class="dealer-card">
+                <img src="assets/dealer/imgi_117_Aslam_Motors_0cd74f213b.png" alt="Ajwa Motors">
+            </div>
+            <div class="dealer-card">
+                <img src="assets/dealer/imgi_20_a4cb394d93bc4e1c9fa7b017f0ab1d72.png" alt="HR Motors">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="motors-section bg-white">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-heading">Auto News & Updates</h2>
+            <a href="#" class="view-more">Read More</a>
+        </div>
+
+        <div class="news-main-grid">
+            <div class="news-featured">
+                <div class="news-img-box">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=2070" alt="News Image">
+                </div>
+                <div class="news-content">
+                    <span class="news-date">March 17, 2026</span>
+                    <h3>New Electric Vehicle Policy Launched in Pakistan</h3>
+                    <p>The government has introduced a new EV policy to promote eco-friendly transportation. Subsidies and tax relaxations are expected for buyers of electric motorcycles and cars.</p>
+                </div>
+            </div>
+
+            <div class="news-sidebar">
+                <div class="news-item">
+                    <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=2072" alt="Fuel Price">
+                    <div class="news-info">
+                        <h4>Fuel Prices Drop Across Pakistan by Rs. 10</h4>
+                        <span>March 16, 2026</span>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=2070" alt="New Car">
+                    <div class="news-info">
+                        <h4>Honda City 2026 Model Officially Unveiled</h4>
+                        <span>March 13, 2026</span>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1964" alt="Car Sales">
+                    <div class="news-info">
+                        <h4>Hybrid Car Sales Reach Record High in February</h4>
+                        <span>March 10, 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seo-links-section">
+    <div class="container">
+        <h2 class="seo-title">Popular Used Car Searches</h2>
+        <div class="links-grid">
+            <a href="#">Used Toyota Corolla for Sale</a>
+            <a href="#">Used Honda City for Sale</a>
+            <a href="#">Used Toyota Prado for Sale</a>
+            <a href="#">Used Honda Civic for Sale</a>
+            <a href="#">Used Suzuki Mehran for Sale</a>
+            <a href="#">Used Suzuki Cultus for Sale</a>
+            <a href="#">Used Suzuki Wagon R for Sale</a>
+            <a href="#">Used Toyota Land Cruiser for Sale</a>
+            <a href="#">Used Daihatsu Move for Sale</a>
+            <a href="#">Used Suzuki Alto for Sale</a>
+            <a href="#">Used Daihatsu Cuore for Sale</a>
+            <a href="#">Used Toyota Prius for Sale</a>
+            <a href="#">Used Honda Fit for Sale</a>
+            <a href="#">Used Toyota Aqua for Sale</a>
+            <a href="#">Used Suzuki Swift for Sale</a>
+        </div>
+    </div>
+</section>
+
+<section class="content-text-section">
+    <div class="container">
+        <div class="text-block">
+            <h3>The Best Way to Buy & Sell Used Cars in Pakistan</h3>
+            <p>Welcome to the ultimate car marketplace! We connect thousands of car enthusiasts and buyers with verified sellers nationwide. Whether you're looking for a luxury sedan or a fuel-efficient hatchback, our platform makes it easy to find exactly what you need at the best possible price.</p>
+            <p>Explore top brands like Toyota, Honda, Suzuki, and more. With our advanced filters, you can search for cars that fit your budget and requirements in just a few clicks.</p>
+        </div>
+
+        <div class="text-block">
+            <h3>Why Choose Us for Your Next Vehicle?</h3>
+            <p>Our platform offers a transparent and secure environment for car trading. From detailed car reviews to professional inspection services, we provide everything you need to make an informed decision. Finding a reliable used car has never been this simple!</p>
+        </div>
+    </div>
+</section>
+
+<div id="footer-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Header Load Karen
+    fetch('header.html')
+        .then(r => r.text())
+        .then(d => { 
+            document.getElementById('header-container').innerHTML = d; 
+            const btn = document.getElementById("allCatTrigger");
+            const menu = document.getElementById("megaMenu");
+            const arrow = document.getElementById("arrow-icon");
+
+            if (btn && menu) {
+                btn.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    menu.classList.toggle("active");
+                    if(arrow) arrow.classList.toggle("rotate");
+                });
+            }
+        });
+
+    // Footer Load Karen
+    fetch('footer.html').then(r => r.text()).then(d => { 
+        document.getElementById('footer-container').innerHTML = d; 
+    });
+
+    document.addEventListener('click', function (event) {
+        const menu = document.getElementById("megaMenu");
+        const btn = document.getElementById("allCatTrigger");
+        if (menu && menu.classList.contains('active')) {
+            if (!menu.contains(event.target) && !btn.contains(event.target)) {
+                menu.classList.remove("active");
+                document.getElementById("arrow-icon").classList.remove("rotate");
+            }
+        }
+    });
+</script>
+</body>
+</html>

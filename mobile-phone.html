@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLX - Mobile Phones Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geomanist:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Main Branding Colors (As per your request) */
+            --royal-blue: #090b95;     /* Headers & Primary Links */
+            --dark-deep: #05064d;      /* Footer & Dark Text */
+            --accent-orange: #f98209;  /* Marketplace Orange */
+            
+            /* Backgrounds & Neutral Tones */
+            --soft-white: #f8f9fa;     
+            --pure-white: #ffffff;     
+            --text-muted: #666666;     
+            
+            /* Mapping to existing structure */
+            --primary: var(--royal-blue);
+            --accent: var(--accent-orange);
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark-deep);
+            background-color: var(--pure-white);
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* BREADCRUMBS */
+        .breadcrumbs {
+            font-size: 12px;
+            padding: 15px 0;
+            color: var(--dark-deep);
+        }
+
+        .breadcrumbs span {
+            color: var(--text-muted);
+            margin: 0 5px;
+        }
+
+        /* HEADING SECTION */
+        .heading-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .heading-left h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark-deep);
+        }
+
+        .results-count {
+            background: #e6e7ff; /* Lighter shade of royal blue */
+            color: var(--royal-blue);
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .heading-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .view-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-icons {
+            display: flex;
+            border: 1px solid #cfd9db;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .v-icon {
+            padding: 8px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .v-icon.active {
+            background: #e6e7ff;
+            color: var(--royal-blue);
+        }
+
+        /* MAIN LAYOUT */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: transparent;
+            height: 90vh;
+            overflow-y: auto;
+            padding-right: 5px;
+            scroll-behavior: smooth;
+        }
+
+        .sidebar-box {
+            border: 1px solid #cfd9db;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            color: var(--dark-deep);
+        }
+
+        .cat-tree {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .cat-tree li {
+            padding: 4px 0;
+            cursor: pointer;
+            color: var(--dark-deep);
+        }
+
+        .cat-tree .sub-cat {
+            padding-left: 15px;
+        }
+
+        .cat-tree .active-cat {
+            font-weight: bold;
+            color: var(--royal-blue);
+        }
+
+        .cat-tree span {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .location-select {
+            border: 1px solid #9d9e9e;
+            padding: 10px;
+            border-radius: 4px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .location-select span {
+            font-size: 14px;
+        }
+
+        /* FILTERS */
+        .horizontal-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .filter-chip {
+            border: 1px solid #cfd9db;
+            padding: 8px 16px;
+            border-radius: 4px;
+            background: #fafbfb;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .filter-chip:hover {
+            cursor: pointer !important;
+            background: white;
+            border: 1px solid var(--royal-blue);
+        }
+
+        /* CARD STYLING */
+        .ad-card {
+            background: white;
+            border: 1px solid #cfd9db;
+            border-radius: 4px;
+            display: flex;
+            padding: 0;
+            position: relative;
+            margin-bottom: 15px;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .featured-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent-orange); /* Changed to Orange */
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .ad-img-container {
+            width: 200px;
+            height: 100%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ad-details {
+            flex: 1;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .ad-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-deep);
+        }
+
+        .ad-title {
+            font-size: 16px;
+            margin: 5px 0;
+            color: var(--dark-deep);
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ad-loc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: var(--dark-deep);
+            cursor: pointer;
+        }
+
+        .ad-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* CALL & CHAT BUTTONS - PILL SHAPE WITH THEME COLORS */
+.btn {
+    padding: 8px 24px;
+    border-radius: 50px; /* Fully rounded/pill shape like Sell button */
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+/* Call Button: White Background + Blue Border */
+.btn-call {
+    background: white !important;
+    color: var(--royal-blue) !important;
+    border: 4px solid var(--royal-blue); /* Thick border like Sell button */
+}
+
+/* Chat Button: Royal Blue Background + Orange Border */
+.btn-chat {
+    background: var(--royal-blue) !important;
+    color: white !important;
+    border: 4px solid var(--accent-orange); /* Contrast border for 'pop' */
+}
+
+/* Hover Effects */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-call:hover {
+    background: var(--soft-white);
+}
+
+.btn-chat:hover {
+    background: var(--dark-deep);
+    border-color: var(--royal-blue);
+}
+
+/* Icons adjustment */
+.btn i {
+    font-size: 16px;
+}
+
+        /* SIDEBAR LISTS & SCROLL */
+        .location-list {
+            list-style: none;
+            margin-top: 15px;
+            padding-left: 5px;
+        }
+
+        .location-list li {
+            font-size: 14px;
+            padding: 4px 0;
+            color: var(--dark-deep);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .location-list li:hover {
+            background-color: #f2f4f5;
+        }
+
+        .filter-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark-deep);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .price-box {
+            flex: 1;
+            background: #ebeeef;
+            border-radius: 4px;
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-box:focus-within {
+            background-color: white;
+            border: 1px solid var(--royal-blue);
+        }
+
+        .brand-search input:focus {
+            border: 1px solid var(--royal-blue);
+        }
+
+        .condition-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: var(--royal-blue);
+        }
+
+        /* POPULAR SEARCHES */
+        .popular-searches {
+            padding: 24px 0;
+            border-top: 1px solid #ebeeef;
+            background-color: #fff;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark-deep);
+            margin-bottom: 16px;
+        }
+
+        .tags-container span {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: var(--dark-deep);
+            background-color: #f7f8f9;
+            border: 1px solid #ebeeef;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tags-container span:hover {
+            background-color: #e6e7ff;
+            border-color: var(--royal-blue);
+        }
+
+        /* SCROLLBARS */
+        .sidebar::-webkit-scrollbar, .scroll-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-thumb, .scroll-list::-webkit-scrollbar-thumb {
+            background: #c1c7cc;
+            border-radius: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .ad-card { flex-direction: column; height: auto; }
+            .ad-img-container { width: 100%; height: 200px; }
+            .ad-details { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <div class="container">
+        <div class="breadcrumbs">
+            Home <span><i class="fas fa-chevron-right"></i></span> Mobiles <span><i class="fas fa-chevron-right"></i></span> Mobile Phones
+        </div>
+
+        <div class="heading-row">
+            <div class="heading-left" >
+                <h1>Mobile Phones in Pakistan</h1>
+                <span class="results-count">10,000+ Results</span>
+            </div>
+            <div class="heading-right">
+                <div class="view-switch">
+                    <span>View</span>
+                    <div class="view-icons">
+                        <div class="v-icon"><i class="fa-solid fa-table-cells-large"></i></div>
+                        <div class="v-icon active"><i class="fa-solid fa-bars"></i></div>
+                    </div>
+                </div>
+                <div class="sort-select">
+                    Sort by: <b>Most relevant</b> <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <div class="sidebar">
+                <div class="sidebar-box" style="background: #fafbfb;">
+                    <h3>Categories</h3>
+                    <ul class="cat-tree">
+                        <li>All categories</li>
+                        <li class="sub-cat">Mobiles</li>
+                        <li class="sub-cat active-cat">Mobile Phones <span>(153,493)</span></li>
+                        <li class="sub-cat">Accessories <span>(17,066)</span></li>
+                        <li class="sub-cat">Tablets <span>(4,392)</span></li>
+                        <li class="sub-cat">Smart Watches <span>(3,310)</span></li>
+                    </ul>
+                    <a href="#" style="color:var(--royal-blue); font-size: 14px; text-decoration: none; margin-top:10px; display:inline-block;">View more <i class="fas fa-chevron-down"></i></a>
+                </div>
+
+                <div class="sidebar-box">
+                    <h3>Location</h3>
+                    <div class="location-select" style="background-color: white;             border: 1px solid #9d9e9e;
+">
+                        <span>Pakistan</span>
+                        <span><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <ul class="location-list">
+                        <li style="font-weight: bold;">Pakistan</li>
+                        <li style="padding-left: 15px;">Punjab <span class="loc-count">(103,471)</span></li>
+                        <li style="padding-left: 15px;">Sindh <span class="loc-count">(31,552)</span></li>
+                        <li style="padding-left: 15px;">Islamabad <span class="loc-count">(9,631)</span></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="filter-title">Price</div>
+                    <div class="price-inputs">
+                        <div class="price-box"><input type="text" placeholder="Min"></div>
+                        <span style="color: #757575;">to</span>
+                        <div class="price-box"><input type="text" placeholder="Max"></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="filter-title">Condition</div>
+                    <ul class="condition-list">
+                        <li class="condition-item">
+                            <input type="checkbox" id="used">
+                            <label for="used" class="condition-label">Used <span class="condition-count">(118,984)</span></label>
+                        </li>
+                        <li class="condition-item">
+                            <input type="checkbox" id="new">
+                            <label for="new" class="condition-label">New <span class="condition-count">(24,216)</span></label>
+                        </li>
+                         <li class="condition-item">
+                            <input type="checkbox" id="open-box">
+                            <label for="open-box" class="condition-label">
+                                Open Box <span class="condition-count">(9,337)</span>
+                            </label>
+                        </li>
+                        
+                        <li class="condition-item">
+                            <input type="checkbox" id="refurbished">
+                            <label for="refurbished" class="condition-label">
+                                Refurbished <span class="condition-count">(264)</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="horizontal-filters">
+                    <div class="filter-chip">iPhone</div>
+                    <div class="filter-chip">Samsung</div>
+                    <div class="filter-chip">Vivo</div>
+                </div>
+
+                <div class="ad-card">
+                    <span class="featured-tag">FEATURED</span>
+                    <div class="ad-img-container">
+                        <img src="assets/mobile/mobile1.png" class="ad-img" alt="Mobile">
+                    </div>
+                    <div class="ad-details">
+                        <i class="fa-regular fa-heart heart-icon"></i>
+                        <div>
+                            <div class="ad-price">Rs 3,10,000</div>
+                            <div class="ad-title">iPhone 16 pro Max desert titanium</div>
+                            <div class="ad-loc">Shalley Valley, Rawalpindi • 12 hours ago</div>
+                        </div>
+                        <div class="ad-actions">
+                            <button class="btn btn-call"><i class="fa-solid fa-phone"></i> Call</button>
+                            <button class="btn btn-chat"><i class="fa-solid fa-comment"></i> Chat</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ad-card">
+                    <span class="featured-tag">FEATURED</span>
+                    <div class="ad-img-container">
+                        <img src="assets/mobile/iphone.png" class="ad-img" alt="Mobile">
+                    </div>
+                    <div class="ad-details">
+                        <i class="fa-regular fa-heart heart-icon"></i>
+                        <div>
+                            <div class="ad-price">Rs 2,54,000</div>
+                            <div class="ad-title">iPhone 15 pro max 256 Gb PTA approved</div>
+                            <div class="ad-loc">Johar Town Phase 1, Lahore • 3 weeks ago</div>
+                        </div>
+                        <div class="ad-actions">
+                            <button class="btn btn-call"><i class="fa-solid fa-phone"></i> Call</button>
+                            <button class="btn btn-chat"><i class="fa-solid fa-comment"></i> Chat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="popular-searches">
+        <div class="container">
+            <h2 class="section-title">Popular Searches</h2>
+            <div class="tags-container">
+                <span>iphone pro max</span>
+            <span>iphone pro</span>
+            <span>samsung a</span>
+            <span>samsung s</span>
+            <span>google pixel pro</span>
+            <span>samsung s ultra</span>
+            <span>iphone pta approved</span>
+            <span>iphone non pta</span>
+            <span>iphone plu</span>
+            <span>iphone pro max non pta</span>
+            <span>iphone pro max pta approved</span>
+            <span>iphone pro non pta</span>
+            <span>iphone jv</span>
+            <span>oneplu</span>
+            <span>vivo y</span>
+            <span>s ultra</span>
+            <span>iphone pro pta approved</span>
+            <span>iphone pro jv</span>
+            <span>iphone pro max jv</span>
+            <span>vivo v</span>
+            <span>google pixel a</span>
+            <span>redmi</span>
+            <span>oppo a</span>
+            <span>khyber</span>
+            <span>iphone mini</span>
+            <span>infinix mobile</span>
+            <span>redmi note</span>
+            <span>pixel pro</span>
+            <span>samsung s plu</span>
+            <span>motorola mobile</span>
+            <span>one plu</span>
+            <span>oneplus pro</span>
+            </div>
+            <div class="view-more" style="margin-top: 15px; text-align: center; color: var(--royal-blue); cursor: pointer; font-weight: bold;">
+                View More <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        fetch('header.html').then(r => r.text()).then(d => { 
+            document.getElementById('header-container').innerHTML = d; 
+            const btn = document.getElementById("allCatTrigger");
+            const menu = document.getElementById("megaMenu");
+            const arrow = document.getElementById("arrow-icon");
+
+            if (btn && menu) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    menu.classList.toggle("active");
+                    if(arrow) arrow.classList.toggle("rotate");
+                });
+            }
+        });
+
+        fetch('footer.html').then(r => r.text()).then(d => { 
+            document.getElementById('footer-container').innerHTML = d; 
+        });
+
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById("megaMenu");
+            const btn = document.getElementById("allCatTrigger");
+            if (menu && menu.classList.contains('active')) {
+                if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                    menu.classList.remove("active");
+                    if(document.getElementById("arrow-icon")) document.getElementById("arrow-icon").classList.remove("rotate");
+                }
+            }
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listing</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/common.js"></script> 
+    <style>
+        :root { 
+            --orange: #f98209; 
+            --blue: #090b95; 
+            --light-bg: #f8fbfb; 
+            --dark-text: #002f34; /* OLX dark tone */
+        }
+        body { background-color: var(--light-bg); font-family: 'Roboto', Arial, sans-serif; color: var(--dark-text); }
+
+        /* Page Header */
+        .shop-header {
+            background: linear-gradient(45deg, var(--blue), #0d0fca);
+            padding: 40px 0;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Sidebar Filters */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .filter-title { color: var(--blue); font-weight: 700; margin-bottom: 15px; border-bottom: 2px solid var(--orange); display: inline-block; }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            transition: 0.3s;
+            border: 1px solid #ebeeef;
+            overflow: hidden;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(9, 11, 149, 0.1); }
+        /* --- Image Box Fix --- */
+        .img-box { 
+            height: 200px; /* Aap height apni marzi se set kar sakte hain */
+            width: 100%;
+            overflow: hidden; 
+            background: #f1f1f1; 
+            padding: 0; /* Sari side space khatam karne ke liye */
+            display: block; 
+        }
+        
+        .img-box img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; /* Isse image poore box mein fit ho jayegi bina side space ke */
+        }
+        .featured-tag {
+            position: absolute; top: 10px; left: 10px;
+            background: var(--orange); color: white; font-size: 10px; font-weight: 700;
+            padding: 2px 8px; border-radius: 2px; z-index: 5;
+        }
+
+       /* --- UPDATED PREMIUM BUTTON STYLE --- */
+.btn-gold {
+    background: linear-gradient(90deg, var(--blue) 0%, #f96922 100%) !important;
+    background-size: 200% auto;
+    color: #ffffff !important;
+    border: none !important;
+    transition: 0.5s all ease !important;
+    
+    /* Text ko ek line mein rakhne ke liye settings */
+    font-size: 11px; /* Font thoda chhota kiya fit karne ke liye */
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap; /* Isse text niche wali line mein nahi jayega */
+    
+    padding: 8px 2px; /* Top-bottom 8px aur side padding kam kar di */
+    border-radius: 5px;
+    display: block;
+    width: 100%;
+}
+
+.btn-gold:hover {
+    background-position: right center !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 15px rgba(249, 105, 34, 0.4);
+    transform: scale(1.02);
+}
+/* --- Responsive Media Query --- */
+@media (max-width: 768px) {
+    /* 1. Product Title (Text) ko chhota aur control karne ke liye */
+    .product-card h6 {
+        font-size: 12px !important; /* Mobile par font chhota */
+        height: 35px !important;    /* Height kam kar di */
+        line-height: 1.2 !important;
+        margin-bottom: 5px !important;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+    }
+
+    /* 2. Price text ko adjust karne ke liye */
+    .price-style {
+        font-size: 15px !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* 3. Button ko responsive banane ke liye */
+    .btn-gold {
+        font-size: 10px !important; /* Text mazeed chhota taake ek line mein aaye */
+        padding: 6px 2px !important; /* Padding mazeed kam */
+        letter-spacing: 0px !important;
+        white-space: nowrap !important;
+    }
+
+    /* 4. Location text ko adjust karne ke liye */
+    .location-style {
+        font-size: 10px !important;
+        margin-top: 2px !important;
+    }
+
+    /* 5. Card ki internal padding kam karein taake button ko jagah mile */
+    .product-card .p-3 {
+        padding: 10px !important;
+    }
+}
+        .wishlist-icon {
+            position: absolute; top: 10px; right: 10px;
+            background: white; border-radius: 50%; width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--blue); box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer;
+            z-index: 10;
+        }
+
+        .price-style { font-size: 17px; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
+        .location-style { font-size: 12px; color: #7f9799; margin-top: 5px; }
+
+        /* Pagination */
+        .page-link { color: var(--blue); }
+        .page-item.active .page-link { background-color: var(--orange); border-color: var(--orange); }
+    </style>
+</head>
+<body>
+    
+    <div id="header-container"></div>
+    
+    <main>
+    
+    <div class="shop-header">
+        <div class="container">
+            <h1 class="fw-bold">Mobile Phones in <span style="color: var(--orange);">Pakistan</span></h1>
+            <p>10 Pro XL 16GB | 256GB Pixel & iPhone Collection</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="filter-section">
+                    <h5 class="filter-title">Categories</h5>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="cat1" checked>
+                        <label class="form-check-label" for="cat1">Mobile Phones</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="cat2">
+                        <label class="form-check-label" for="cat2">Accessories</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="cat3">
+                        <label class="form-check-label" for="cat3">Smart Watches</label>
+                    </div>
+
+                    <h5 class="filter-title mt-4">Make / Model</h5>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="m1">
+                        <label class="form-check-label" for="m1">Apple iPhone</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="m2">
+                        <label class="form-check-label" for="m2">Google Pixel</label>
+                    </div>
+
+                    <h5 class="filter-title mt-4">Price Range</h5>
+                    <input type="range" class="form-range" min="0" max="300000">
+                    <div class="d-flex justify-content-between small">
+                        <span>Rs. 0</span><span>Rs. 3 Lac+</span>
+                    </div>
+
+                    <button class="btn btn-outline-primary w-100 mt-4" style="border-color: var(--orange); color: var(--orange);">Apply Filters</button>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+                    <span class="text-muted">Showing 1-12 of 48 ads</span>
+                    <select class="form-select w-auto">
+                        <option>Newly Listed</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="product-card h-100">
+                            <span class="featured-tag">FEATURED</span>
+                            <div class="wishlist-icon" onclick="addToWishlist('Pixel 10 Pro XL')"><i class="fa-regular fa-heart"></i></div>
+                            <div class="img-box">
+                                <img src="assets/mobile/imgi_58_597595541-800x600.png" alt="Google Pixel">
+                            </div>
+                            <div class="p-3">
+                                <p class="price-style">Rs 2.25 Lac</p>
+                                <h6 class="mb-1" style="font-size: 14px; height: 40px; overflow: hidden;">10 Pro XL 16GB | 256GB Pixel Stock Brand New</h6>
+                                <p class="location-style">Korangi Road, Karachi</p>
+                                <button class="btn btn-gold btn-sm w-100 mt-2" onclick="addToCart('Pixel 10 Pro', 225000)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="product-card h-100">
+                            <span class="featured-tag">FEATURED</span>
+                            <div class="wishlist-icon" onclick="addToWishlist('iPhone 17 Pro')"><i class="fa-regular fa-heart"></i></div>
+                            <div class="img-box">
+                                <img src="https://via.placeholder.com/300x200" alt="iPhone">
+                            </div>
+                            <div class="p-3">
+                                <p class="price-style">Rs 2.80 Lac</p>
+                                <h6 class="mb-1" style="font-size: 14px; height: 40px; overflow: hidden;">Apple iPhone 17 Pro Max PTA Approved</h6>
+                                <p class="location-style">Tariq Road, Karachi</p>
+                                <button class="btn btn-gold btn-sm w-100 mt-2" onclick="addToCart('iPhone 17 Pro', 280000)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="product-card h-100">
+                            <div class="wishlist-icon" onclick="addToWishlist('S24 Ultra')"><i class="fa-regular fa-heart"></i></div>
+                            <div class="img-box">
+                                <img src="https://via.placeholder.com/300x200" alt="Samsung">
+                            </div>
+                            <div class="p-3">
+                                <p class="price-style">Rs 2.57 Lac</p>
+                                <h6 class="mb-1" style="font-size: 14px; height: 40px; overflow: hidden;">Samsung Galaxy S24 Ultra 512GB</h6>
+                                <p class="location-style">Gulshan-e-Iqbal, Karachi</p>
+                                <button class="btn btn-gold btn-sm w-100 mt-2" onclick="addToCart('S24 Ultra', 257000)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="product-card h-100">
+                            <div class="wishlist-icon" onclick="addToWishlist('Pixel 9 Pro')"><i class="fa-regular fa-heart"></i></div>
+                            <div class="img-box">
+                                <img src="https://via.placeholder.com/300x200" alt="Pixel 9">
+                            </div>
+                            <div class="p-3">
+                                <p class="price-style">Rs 2.00 Lac</p>
+                                <h6 class="mb-1" style="font-size: 14px; height: 40px; overflow: hidden;">Google Pixel 9 Pro XL 128GB Factory Unlocked</h6>
+                                <p class="location-style">Airport, Karachi</p>
+                                <button class="btn btn-gold btn-sm w-100 mt-2" onclick="addToCart('Pixel 9 Pro', 200000)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> 
+
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addToCart(name, price) {
+            alert(name + " added to cart! Price: Rs. " + price);
+        }
+        function addToWishlist(name) {
+            alert(name + " added to wishlist!");
+        }
+    </script>
+    </main>
+    
+    <div id="footer-container"></div>
+    <script src="main.js"></script>
+</body>
+</html>

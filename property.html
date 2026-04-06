@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLX - Property for Sale & Rent in Pakistan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f7f8f8;
+        }
+        :root {
+            /* Primary color changed to Blue and Accent to Orange */
+            --primary: #05064d; 
+            --accent: #f96922;
+            --gradient: linear-gradient(135deg, #f96922 0%, #007bff 100%);
+            --bg-light: #f4f7f6;
+        }
+
+        /* --- Property Nav --- */
+        .motors-nav {
+            background: white;
+            border-bottom: 1px solid #ced4d6;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            height: 50px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--accent) !important;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 15px 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+            border-bottom: 3px solid var(--primary) !important;
+        }
+
+        /* --- Hero Section (Property Banner) --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            background: url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=2000') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 47, 52, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Search Box */
+        .search-contain {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 10px;
+        }
+
+        .filters-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ced4d6;
+            border-radius: 4px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .search-field i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .search-field input, .search-field select {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-search {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        .btn-search:hover { background-color: var(--primary); }
+
+        /* --- Sections Styling --- */
+        .motors-section { padding: 40px 0; background-color: #ffffff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-heading { font-size: 24px; color: var(--primary); font-weight: 700; margin-bottom: 20px; }
+
+        /* Grid for Property Types */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .brand-box {
+            border: 1px solid #ced4d6;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .brand-box:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .brand-box i { font-size: 24px; color: var(--accent); }
+        .brand-box span { font-size: 14px; font-weight: 500; color: var(--primary); }
+
+        /* Ads Grid */
+        .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .ad-card {
+            background: white;
+            border: 1px solid #ced4d6;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .ad-card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .image-wrapper { position: relative; height: 180px; }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .featured-badge { position: absolute; top: 10px; left: 10px; background: #ffce32; color: #002f34; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 4px; }
+        .ad-details { padding: 15px; }
+        .price { font-size: 18px; font-weight: 700; color: var(--accent); }
+        .car-title { font-size: 15px; color: var(--primary); margin: 5px 0; }
+        .car-meta { font-size: 13px; color: #406367; margin-bottom: 10px; }
+        .location-time { font-size: 12px; color: #757575; }
+
+        /* News Section */
+        .news-main-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px; }
+        .news-img-box { height: 280px; border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+        .news-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* SEO Links */
+        .links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 20px; }
+        .links-grid a { font-size: 14px; color: #406367; text-decoration: none; }
+        .links-grid a:hover { text-decoration: underline; color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .input-row, .filters-row, .news-main-grid, .links-grid { grid-template-columns: 1fr; }
+            .hero-section { height: auto; padding: 40px 0; }
+        }
+        
+    </style>
+    <style>
+    .browse-category {
+        padding: 40px 20px;
+        font-family: Arial, sans-serif;
+        background-color: #fff;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 25px;
+    }
+
+    .category-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px; /* Icons ke darmiyan space */
+    }
+
+    .category-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        width: 130px; /* Icon container ki width */
+        text-align: center;
+        transition: transform 0.2s ease;
+    }
+
+    .category-item:hover {
+        transform: translateY(-5px); /* Hover effect */
+    }
+
+    .icon-box {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .icon-box img {
+        width: 60px; /* Icon size */
+        height: 60px;
+        object-fit: contain;
+    }
+
+    .category-item span {
+        font-size: 14px;
+        color: var(--primary);
+        font-weight: 400;
+        line-height: 1.2;
+    }
+</style>
+<style>
+    .houses-for-sale {
+        padding: 30px 20px;
+        background-color: #f7f8f8;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .view-more {
+        color: #3a77ff;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .property-list {
+        display: grid;
+        /* Ek line mein 4 cards dikhane ke liye setup */
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .property-card {
+        background: #fff;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .image-box {
+        position: relative;
+        height: 180px;
+    }
+
+    .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .featured-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--accent);
+        padding: 2px 8px;
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 2px;
+    }
+
+    .details-box {
+        padding: 12px;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .price {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .title {
+        font-size: 14px;
+        color: var(--primary);
+        margin: 5px 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .specs {
+        font-size: 12px;
+        color: #406367;
+        margin-bottom: 8px;
+    }
+
+    .location {
+        font-size: 12px;
+        color: #406367;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .time-ago {
+        font-size: 11px;
+        color: #406367;
+        text-transform: uppercase;
+    }
+
+    .wishlist-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+    }
+</style>
+<style>
+    .search-by-budget {
+        padding: 20px 0px;
+        background-color: #fff;
+        font-family: Arial, sans-serif;
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 25px;
+    }
+
+    .budget-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px; /* Buttons ke darmiyan gap */
+    }
+
+    .budget-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        text-decoration: none;
+        color: var(--primary);
+        font-size: 15px;
+        font-weight: 500;
+        background-color: #fff;
+        transition: all 0.2s ease;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    /* Hover effect jaisa screenshot mein feel ho raha hai */
+    .budget-btn:hover {
+        background-color: #f2f4f5;
+        border-color: var(--primary);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    /* Mobile Responsive adjustment */
+    @media (max-width: 768px) {
+        .budget-btn {
+            flex: 1 1 calc(45% - 10px); /* Mobile par 2 buttons ek line mein */
+            padding: 10px;
+            font-size: 14px;
+        }
+    }
+</style>
+<style>
+    .properties-for-rent {
+        padding: 40px 0;
+        background-color: #f7f8f8;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .container {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .view-more {
+        color: var(--accent);
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    /* Responsive Grid */
+    .property-grid {
+        display: grid;
+        /* Desktop par 4 cards, Tablet par 2, Mobile par 1 */
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .rent-card {
+        background: #fff;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        overflow: hidden;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .rent-card:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .image-container {
+        position: relative;
+        height: 170px;
+    }
+
+    .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .badge-featured {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--accent);
+        color: #000;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 2px;
+    }
+
+    .content-container {
+        padding: 12px;
+    }
+
+    .price-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .rent-price {
+        font-size: 18px;
+        font-weight: 700;
+        color: #002f34;
+    }
+
+    .property-name {
+        font-size: 14px;
+        color: #002f34;
+        margin: 6px 0;
+        font-weight: 400;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .property-info {
+        font-size: 12px;
+        color: #406367;
+        margin-bottom: 8px;
+    }
+
+    .property-loc {
+        font-size: 12px;
+        color: #406367;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .post-date {
+        font-size: 11px;
+        color: #406367;
+        text-transform: uppercase;
+    }
+
+    .heart-icon {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 480px) {
+        .property-grid {
+            grid-template-columns: 1fr; /* Mobile par poori width */
+        }
+        .section-title {
+            font-size: 20px;
+        }
+    }
+</style>
+<style>
+    .content-text-section {
+        padding: 50px 20px;
+        background-color: #fff;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        line-height: 1.6;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .text-block {
+        margin-bottom: 30px;
+    }
+
+    .text-block h3 {
+        font-size: 20px;
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-transform: capitalize;
+    }
+
+    .text-block p {
+        font-size: 14px;
+        color: rgba(0, 47, 52, 0.64); /* OLX standard text color */
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .content-text-section {
+            padding: 30px 15px;
+        }
+        .text-block h3 {
+            font-size: 18px;
+        }
+        .text-block p {
+            font-size: 13px;
+            text-align: left;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div id="header-container"></div>
+
+    <nav class="motors-nav">
+        <div class="nav-container">
+            <a href="#" class="nav-link">Houses</a>
+            <a href="#" class="nav-link">Plots</a>
+            <a href="#" class="nav-link">Apartments</a>
+            <a href="#" class="nav-link">Commercial</a>
+            <a href="#" class="nav-link">Rent</a>
+            <a href="#" class="nav-link">Projects</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Find Your Dream Property in Pakistan</h1>
+            <div class="search-contain">
+                <div class="input-row">
+                    <div class="search-field">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search Houses, Plots, Apartments...">
+                    </div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" placeholder="Select City or Locality">
+                    </div>
+                </div>
+                <div class="filters-row">
+                    <div class="search-field">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <select>
+                            <option>Property Type</option>
+                            <option>House</option>
+                            <option>Flat</option>
+                            <option>Plot</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <select>
+                            <option>Price Range</option>
+                            <option>Under 50 Lac</option>
+                            <option>50 Lac - 1 Crore</option>
+                            <option>1 Crore+</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-vector-square"></i>
+                        <select>
+                            <option>Area Size</option>
+                            <option>5 Marla</option>
+                            <option>10 Marla</option>
+                            <option>1 Kanal</option>
+                        </select>
+                    </div>
+                    <button class="btn-search">Search</button>
+                </div>
+            </div>
+        </div>
+    </section><section class="browse-category">
+    <div class="container">
+        <h2 class="section-title">Search by Property Type</h2>
+        
+        <div class="category-grid">
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/home.png" alt="Houses"></div>
+                <span>Houses</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/apartment.png" alt="Apartments"></div>
+                <span>Apartments & Flats</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/department.png" alt="Portions"></div>
+                <span>Portions & Floors</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/shop.png" alt="Shops"></div>
+                <span>Shops</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/land-sales.png" alt="Commercial Plots"></div>
+                <span>Commercial Plots</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/marker.png" alt="Residential Plots"></div>
+                <span>Residential Plots</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/factory.png" alt="Industrial Plots"></div>
+                <span>Industrial Plots</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/farm.png" alt="Agricultural Land"></div>
+                <span>Agricultural Land</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/file.png" alt="Files"></div>
+                <span>Files</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/task.png" alt="Plot Form"></div>
+                <span>Plot Form</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/city-buildings.png" alt="Building"></div>
+                <span>Building</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/briefcase.png" alt="Office"></div>
+                <span>Office</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/industrial-scales.png" alt="Factory"></div>
+                <span>Factory</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="icon-box"><img src="https://img.icons8.com/color/96/warehouse.png" alt="Warehouse"></div>
+                <span>Warehouse</span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+    <section class="houses-for-sale">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Houses for Sale</h2>
+            <a href="#" class="view-more">View More</a>
+        </div>
+
+        <div class="property-list">
+            <div class="property-card">
+                <div class="image-box">
+                    <img src="assets/dealer/imgi_18_594241946-240x180.png" alt="House">
+                    <span class="featured-badge">FEATURED</span>
+                </div>
+                
+                <div class="details-box">
+                    <div class="price-row">
+                        <span class="price">Rs 3 Crores</span>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <p class="title">18 Marla New Brand Double Story...</p>
+                    <p class="specs">5 beds • 6 baths • 18 marla</p>
+                    <p class="location">Shaheen Villas, Sheikhupura, Punjab</p>
+                    <span class="time-ago">4 weeks ago</span>
+                </div>
+            </div>
+
+            </div>
+    </div>
+</section>
+<section class="search-by-budget">
+    <div class="container">
+        <h2 class="section-title">Search by Budget</h2>
+        
+        <div class="budget-grid">
+            <a href="#" class="budget-btn">Under 5 Lacs</a>
+            <a href="#" class="budget-btn">5 - 10 Lacs</a>
+            <a href="#" class="budget-btn">10 - 20 Lacs</a>
+            <a href="#" class="budget-btn">20 - 35 Lacs</a>
+            <a href="#" class="budget-btn">35 - 50 Lacs</a>
+            <a href="#" class="budget-btn">50 Lacs - 1 Crore</a>
+            <a href="#" class="budget-btn">1 - 1.5 Crore</a>
+            
+            <a href="#" class="budget-btn">1.5 - 2.5 Crore</a>
+            <a href="#" class="budget-btn">3 - 5 Crore</a>
+            <a href="#" class="budget-btn">10 Crore +</a>
+        </div>
+    </div>
+</section>
+<section class="properties-for-rent">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Properties for Rent</h2>
+            <a href="#" class="view-more">View More</a>
+        </div>
+
+        <div class="property-grid">
+            <div class="rent-card">
+                <div class="image-container">
+                    <img src="assets/dealer/imgi_23_555942555-240x180.png" alt="Apartment for Rent">
+                    <span class="badge-featured">FEATURED</span>
+                </div>
+                
+                <div class="content-container">
+                    <div class="price-line">
+                        <span class="rent-price">Rs 55 Thousands</span>
+                        <button class="heart-icon"><i class="far fa-heart"></i></button>
+                    </div>
+                    <h3 class="property-name">3 Bed D D Spacious Apartment...</h3>
+                    <p class="property-info">3 beds • 3 baths • 1610 sqft</p>
+                    <p class="property-loc">Gulshan-e-Maymar, Karachi</p>
+                    <span class="post-date">Last Week</span>
+                </div>
+            </div>
+
+            </div>
+    </div>
+</section>
+    <section class="motors-section">
+        <div class="container">
+            <h2 class="section-heading">Real Estate News & Insights</h2>
+            <div class="news-main-grid">
+                <div class="news-featured">
+                    <div class="news-img-box">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070" alt="News">
+                    </div>
+                    <h3>Property Prices Trend in Pakistan 2026</h3>
+                    <p>Analysis shows a 15% increase in property value across major cities like Islamabad and Karachi due to new infrastructure projects...</p>
+                </div>
+                <div class="news-sidebar">
+                    <p><b>Top Trends:</b></p>
+                    <p>• New Housing Societies in Islamabad</p>
+                    <p>• Rental Laws Updated in Punjab</p>
+                    <p>• Best Investment Plots in Gwadar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seo-links-section"style="background-color: #fff;">
+        <div class="container" >
+            <h2 class="seo-title">Popular Property Searches</h2>
+            <div class="links-grid">
+                <a href="#">Houses for Sale in Lahore</a>
+                <a href="#">Plots for Sale in Islamabad</a>
+                <a href="#">Apartments for Rent in Karachi</a>
+                <a href="#">DHA Phase 7 Plots</a>
+                <a href="#">Bahria Town House Prices</a>
+                <a href="#">Commercial Shops for Sale</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-text-section">
+    <div class="container">
+        <div class="text-block">
+            <h3>Buy & Rent Properties in Pakistan</h3>
+            <p>Get your desired property from OLX Property — which connects numerous buyers and tenants with countless sellers and landlords from all across the country. Take advantage of the thousands of residential and commercial properties for sale and rent listed on OLX. Conveniently find any house, plot, or apartment you desire from anywhere in Pakistan and enjoy the unparalleled real estate experience we offer.</p>
+            <p>Explore the best available properties in top locations like Bahria Town, DHA, Gulberg, and Emaar. Find popular property types such as 5 Marla houses, 10 Marla residential plots, luxury apartments, and commercial shops. Whether you are looking for an investment opportunity or a new home for your family, OLX Property helps you find it within your budget!</p>
+        </div>
+
+        <div class="text-block">
+            <h3>How to Buy or Rent Property in Pakistan?</h3>
+            <p>The property section on OLX allows you to quickly surf through thousands of listings as per your specific needs. To enhance your search experience, OLX Property allows you to filter your research via city, area, price range, property type, and even the number of bedrooms or bathrooms!</p>
+            <p>Click on the call or chat button on any ad you like. You can get more information directly from the owner or the authorized dealer via real-time chat or a direct phone call. OLX has made it very easy for everyone to find the best properties at the most competitive market prices.</p>
+        </div>
+
+        <div class="text-block">
+            <h3>Sell or Lease Your Property in Pakistan</h3>
+            <p>OLX Property enables its consumers to also sell or rent out properties online by effortlessly connecting you to thousands of potential buyers and renters without any hassle. Our service provides a welcoming ease to all users — be it an individual owner or a real estate agency. Select the property you wish to sell or rent, take clear pictures of the interior and exterior in good lighting, and upload them by creating a detailed ad!</p>
+        </div>
+    </div>
+</section>
+
+    <div id="footer-container"></div>
+
+    <script>
+        // Header & Footer Loaders (Same as before)
+        fetch('header.html').then(r => r.text()).then(d => { document.getElementById('header-container').innerHTML = d; });
+        fetch('footer.html').then(r => r.text()).then(d => { document.getElementById('footer-container').innerHTML = d; });
+    </script>
+     <script>
+    // Header Load Karen
+    fetch('header.html')
+        .then(r => r.text())
+        .then(d => { 
+            document.getElementById('header-container').innerHTML = d; 
+
+            // IDs yahan match ki gayi hain jo aapke header.html mein hain
+            const btn = document.getElementById("allCatTrigger");
+            const menu = document.getElementById("megaMenu");
+            const arrow = document.getElementById("arrow-icon");
+
+            if (btn && menu) {
+                btn.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    
+                    // Toggle 'active' class (Jo aapke CSS mein slideDown animation ke liye hai)
+                    menu.classList.toggle("active");
+                    
+                    // Arrow rotation logic
+                    if(arrow) arrow.classList.toggle("rotate");
+                });
+            }
+        });
+
+    // Footer Load Karen
+    fetch('footer.html').then(r => r.text()).then(d => { 
+        document.getElementById('footer-container').innerHTML = d; 
+    });
+
+    // Bahar click hone par menu band karne ka logic
+    document.addEventListener('click', function (event) {
+        const menu = document.getElementById("megaMenu");
+        const btn = document.getElementById("allCatTrigger");
+        if (menu && menu.classList.contains('active')) {
+            if (!menu.contains(event.target) && !btn.contains(event.target)) {
+                menu.classList.remove("active");
+                document.getElementById("arrow-icon").classList.remove("rotate");
+            }
+        }
+    });
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | TameerEasy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/common.js"></script> 
+    <style>
+        :root { --royal-blue: #090b95; --accent-gold: #ffc300; }
+        body { background-color: #f8f9fa; font-family: 'Jost', sans-serif; }
+        .cart-container { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .product-img-cart { width: 80px; height: 80px; object-fit: contain; border-radius: 10px; background: #f1f3f9; }
+        .btn-checkout { background: var(--royal-blue); color: white; border-radius: 50px; padding: 12px 30px; font-weight: bold; border: none; width: 100%; }
+        .btn-checkout:hover { background: var(--accent-gold); color: #000; }
+    </style>
+</head>
+<body>
+
+<div id="header-container"></div>
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4"><i class="fa-solid fa-cart-shopping me-2"></i>Shopping Cart</h2>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="cart-container mb-4">
+                <div id="cart-items-wrapper">
+                    <p class="text-center text-muted">Aap ka cart khaali hai.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="cart-container">
+                <h5 class="fw-bold mb-4">Order Summary</h5>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rs. 0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Delivery</span>
+                    <span class="text-success">TBD (Site visit)</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="fw-bold">Total</span>
+                    <span class="fw-bold text-danger fs-5" id="total-price">Rs. 0</span>
+                </div>
+                <button class="btn-checkout">PROCEED TO CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cart load karne ka function
+    function displayCart() {
+        let cart = JSON.parse(localStorage.getItem('tameerCart')) || [];
+        let wrapper = document.getElementById('cart-items-wrapper');
+        let subtotal = 0;
+
+        if (cart.length === 0) {
+            wrapper.innerHTML = '<div class="text-center py-5"><i class="fa-solid fa-cart-plus fs-1 text-muted mb-3"></i><p>Your cart is empty!</p><a href="index.html" class="btn btn-primary">Start Shopping</a></div>';
+            return;
+        }
+
+        let html = '<table class="table align-middle"><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead><tbody>';
+        
+        cart.forEach((item, index) => {
+            let itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+            html += `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="${item.image}" class="product-img-cart me-3">
+                            <span class="fw-bold">${item.name}</span>
+                        </div>
+                    </td>
+                    <td>Rs. ${item.price.toLocaleString()}</td>
+                    <td>${item.quantity}</td>
+                    <td class="fw-bold text-primary">Rs. ${itemTotal.toLocaleString()}</td>
+                    <td><button onclick="removeItem(${index})" class="btn btn-sm text-danger"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+            `;
+        });
+
+        html += '</tbody></table>';
+        wrapper.innerHTML = html;
+        document.getElementById('subtotal').innerText = 'Rs. ' + subtotal.toLocaleString();
+        document.getElementById('total-price').innerText = 'Rs. ' + subtotal.toLocaleString();
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem('tameerCart'));
+        cart.splice(index, 1);
+        localStorage.setItem('tameerCart', JSON.stringify(cart));
+        displayCart();
+    }
+
+    // Page load hote hi cart dikhao
+    window.onload = displayCart;
+</script>
+
+    <div id="footer-container"></div>
+    <script src="main.js"></script>
+
+
+</body>
+</html>
